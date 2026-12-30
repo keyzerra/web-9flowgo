@@ -1,0 +1,25 @@
+{
+  "name": "web-9flowgo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3200",
+    "build": "next build",
+    "start": "npx serve@latest out",
+    "icons": "node scripts/icons.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@material-symbols/svg-400": "^0.51.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "marked": "^18.4.5",
+    "simple-icons": "^16.42.0",
+    "typescript": "^7.1.2"
+  }
+}
