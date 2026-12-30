@@ -14,7 +14,7 @@ export default function Closing({ lang }: { lang: Lang }) {
   const t = TEXT[lang];
   return (
     <div className="closing">
-      <section className="wrap closing__body">
+      <section className="wrap closing__body" data-reveal="stagger">
         <h2>{t.title}</h2>
         <p>{t.text}</p>
         <div className="actions">
@@ -22,7 +22,7 @@ export default function Closing({ lang }: { lang: Lang }) {
           <ShareLink />
         </div>
       </section>
-      <footer className="wrap site-footer">
+      <footer className="wrap site-footer" data-reveal="stagger">
         <ul>
           <li><a href={REPO}>GitHub</a></li>
           <li><Link href={to(lang, "/docs/")}>{t.docs}</Link></li>

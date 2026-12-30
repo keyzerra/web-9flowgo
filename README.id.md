@@ -89,6 +89,7 @@ description: Gabungkan beberapa model AI dalam satu nama. Saat satu model...
 |---|---|
 | `app/(en)`, `app/id` | Rute tiap bahasa |
 | `app/globals.css` | Semua gaya dan warna |
+| `app/motion.css` | Semua animasi |
 | `components/` | Bagian-bagian halaman beserta teksnya |
 | `content/docs/` | Panduan, satu folder per bahasa |
 | `lib/site.ts` | Alamat web, perintah pasang, dan daftar tool |

@@ -44,13 +44,13 @@ export default function ToolBoard() {
   }
 
   return (
-    <section ref={section} className="tools" aria-labelledby="judul-tool">
-      <div className="wrap tools__inner" data-reveal>
+    <section ref={section} className="tools" data-reveal="self" aria-labelledby="judul-tool">
+      <div className="wrap tools__inner">
         <div onPointerEnter={() => setTouched(true)} onFocus={() => setTouched(true)}>
-          <h2 id="judul-tool">
-            {t.keep} <span>{tool.name}.</span>
+          <h2 id="judul-tool" data-reveal>
+            {t.keep} <span key={tool.name}>{tool.name}.</span>
           </h2>
-          <div className="tools__how">
+          <div className="tools__how" key={tool.name}>
             {tool.writes ? (
               <>
                 <p>{t.apply}</p>
@@ -70,7 +70,7 @@ export default function ToolBoard() {
             </Link>
           </div>
         </div>
-        <ul className="board" aria-label={`${tools.length} ${t.board}`}>
+        <ul className="board" data-reveal="stagger" aria-label={`${tools.length} ${t.board}`}>
           {tools.map(({ icon, name }, i) => (
             <li key={name}>
               <button

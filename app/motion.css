@@ -1,0 +1,131 @@
+/* Semua gerakan di web, dengan satu irama: naik sedikit, lalu diam.
+   Pengunjung yang mematikan animasi di perangkatnya melihat keadaan akhirnya. */
+@property --n { syntax: "<integer>"; inherits: true; initial-value: 0; }
+
+@keyframes rise { from { opacity: 0; translate: 0 1rem; } }
+/* tanpa memudar: untuk teks pertama, supaya langsung terbaca saat halaman dibuka */
+@keyframes lift { from { translate: 0 1rem; } }
+@keyframes drop { from { opacity: 0; translate: 0 -0.75rem; } }
+@keyframes pop { from { opacity: 0; scale: 0.6; } 60% { scale: 1.06; } }
+@keyframes slide { from { opacity: 0; translate: -0.75rem 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes count { from { --n: 0; } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes dip { 40% { translate: 0 0.1875rem; } 70% { translate: 0 -0.0625rem; } }
+@keyframes wave { 25% { rotate: -9deg; } 75% { rotate: 7deg; } }
+@keyframes point { 50% { translate: 0.25rem 0; } }
+@keyframes float { 50% { translate: 0 -0.5rem; } }
+
+/* ---------- Muncul saat digulir (components/ScrollFx.tsx) ---------- */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-reveal="stagger"], [data-reveal="self"]), [data-reveal="stagger"] > * { transition: opacity 0.7s var(--ease), translate 0.7s var(--ease), scale 0.7s var(--ease); transition-delay: calc(var(--i, 0) * 60ms); }
+  [data-reveal]:not([data-shown], [data-reveal="stagger"], [data-reveal="self"]), [data-reveal="stagger"]:not([data-shown]) > * { opacity: 0; translate: 0 1rem; }
+  [data-reveal="pop"]:not([data-shown]) { translate: 0 0; scale: 0.5; }
+  [data-reveal="right"]:not([data-shown]) { translate: 1.5rem 0; }
+  .board:not([data-shown]) > * { translate: 0 0; scale: 0.6; }
+  .board > * { transition-delay: calc(var(--i, 0) * 22ms); }
+
+  .tools:not([data-shown]) .tools__how > * { animation-play-state: paused; }
+
+  /* kuota terisi ruas demi ruas, lalu hasilnya disebut */
+  .bars [data-full="true"] { overflow: hidden; background: var(--sunk); }
+  .bars [data-full="true"]::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--water); translate: -101% 0; transition: translate 0.7s var(--pour) calc(var(--n-th) * 0.7s + 0.2s); }
+  .bars [data-shown] [data-full="true"]::before { translate: 0 0; }
+  .bars dd:not(.bars__line) { opacity: 0; transition: opacity 0.6s var(--ease) 0.9s; }
+  .bars > div + div dd:not(.bars__line) { transition-delay: 2.3s; }
+  .bars [data-shown] dd:not(.bars__line) { opacity: 1; }
+
+  /* isi tiap langkah: perintah terketik, logo bermunculan */
+  .pipe__show:not([data-shown]) :is(code, img) { opacity: 0; }
+  .pipe__show[data-shown] code { animation: type 1.1s steps(28) 0.45s backwards; }
+  .pipe__show[data-shown] img { animation: pop 0.5s var(--ease) calc(0.35s + var(--i) * 90ms) backwards; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, button { transition: color 0.2s var(--ease), background-color 0.2s var(--ease); }
+  .btn { transition: scale 0.25s var(--ease), background-color 0.25s var(--ease); }
+  .btn:hover { scale: 1.03; }
+  .btn:active { scale: 0.97; }
+  .btn:hover .icon { animation: dip 0.5s var(--ease); }
+
+  /* ---------- Kepala ---------- */
+  .site-header { animation: drop 0.6s var(--ease) backwards; }
+  .brand:hover .brand__mark { animation: wave 0.6s var(--ease); }
+  :is(.lang, .theme-toggle) svg { transition: rotate 0.4s var(--ease), scale 0.4s var(--ease); }
+  .lang:hover svg { animation: wave 0.6s var(--ease); }
+  .theme-toggle:hover svg { rotate: 30deg; scale: 1.1; }
+  .theme-toggle[data-anim="true"] svg { animation: pop 0.45s var(--ease); }
+
+  /* ---------- Pembuka ---------- */
+  .hero h1 { animation: lift 0.7s var(--ease) backwards; }
+  .hero__lede { animation: lift 0.7s var(--ease) 0.1s backwards; }
+  .install__tabs { animation: rise 0.7s var(--ease) 0.2s backwards; }
+  .install__line { animation: rise 0.7s var(--ease) 0.28s backwards; }
+  .hero .actions { animation: rise 0.7s var(--ease) 0.36s backwards; }
+  .hero__facts > div { animation: rise 0.7s var(--ease) calc(0.44s + var(--i) * 80ms) backwards; }
+  .wall { animation: fade 1.4s var(--ease) 0.15s backwards; }
+  .install__line code { animation: slide 0.35s var(--ease); }
+  .install__copy .icon { animation: pop 0.35s var(--ease); }
+  .wall__hint .icon { animation: point 1.6s ease-in-out infinite; }
+  /* angkanya menghitung naik; teks aslinya tetap ada untuk pembaca layar */
+  .count { position: relative; color: transparent; }
+  .count::after { content: counter(n) attr(data-end); counter-reset: n var(--n); position: absolute; inset: 0; color: var(--ink); font-variant-numeric: tabular-nums; animation: count 1.4s var(--ease) 0.5s backwards; }
+
+  /* ---------- Tool ---------- */
+  .tools h2 span { animation: rise 0.45s var(--ease); }
+  .tools__how > * { animation: rise 0.45s var(--ease) backwards; }
+  .tools__how > :nth-child(2) { animation-delay: 50ms; }
+  .tools__how > :nth-child(3) { animation-delay: 100ms; }
+  .tools__how > :nth-child(4) { animation-delay: 150ms; }
+  .board [aria-pressed="true"] :is(img, .board__icon) { animation: wave 0.6s var(--ease); }
+
+  .pipe__joint .icon { transition: scale 0.3s var(--ease); }
+  .pipe > li:hover .pipe__joint .icon { scale: 1.15; }
+  .closing::after { animation: drift 26s linear infinite reverse; }
+
+  /* ---------- Panduan ---------- */
+  .prose > * { animation: rise 0.5s var(--ease) backwards; }
+  .prose > :nth-child(-n + 3) { animation-name: lift; }
+  .prose > :nth-child(2) { animation-delay: 60ms; }
+  .prose > :nth-child(3) { animation-delay: 120ms; }
+  .prose > :nth-child(4) { animation-delay: 180ms; }
+  .prose > :nth-child(n + 5) { animation-delay: 240ms; }
+  .docs-menu__bar { animation: rise 0.5s var(--ease) backwards; }
+  .docs-menu nav > div { animation: slide 0.5s var(--ease) backwards; }
+  .docs-menu nav > div:nth-child(2) { animation-delay: 50ms; }
+  .docs-menu nav > div:nth-child(3) { animation-delay: 100ms; }
+  .docs-menu nav > div:nth-child(4) { animation-delay: 150ms; }
+  .docs-menu nav > div:nth-child(n + 5) { animation-delay: 200ms; }
+  .docs-menu li a .icon { transition: scale 0.25s var(--ease); }
+  .docs-menu li a:hover .icon { scale: 1.15; }
+  .toc, .doc__jump { animation: rise 0.5s var(--ease) 0.15s backwards; }
+  .flow .icon { animation: point 1.6s ease-in-out infinite; }
+  .prose .code [data-done] .icon { animation: pop 0.35s var(--ease); }
+  .doc__next .icon { transition: translate 0.25s var(--ease); }
+  .doc__next a:hover .icon { translate: -0.25rem 0; }
+  .doc__next .doc__after:hover .icon { translate: 0.25rem 0; }
+
+  /* daftar isi terlipat: membuka dengan tinggi yang mengalir */
+  details { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height 0.35s var(--ease), content-visibility 0.35s allow-discrete; }
+  details[open]::details-content { height: auto; }
+
+  /* pencarian */
+  .search { transition: opacity 0.25s var(--ease), translate 0.25s var(--ease), display 0.25s allow-discrete, overlay 0.25s allow-discrete; opacity: 0; translate: 0 -0.75rem; }
+  .search[open] { opacity: 1; translate: 0 0; }
+  .search::backdrop { opacity: 0; transition: opacity 0.25s var(--ease), display 0.25s allow-discrete, overlay 0.25s allow-discrete; }
+  .search[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .search[open] { opacity: 0; translate: 0 -0.75rem; }
+    .search[open]::backdrop { opacity: 0; }
+  }
+  .search li { animation: rise 0.3s var(--ease) calc(var(--i) * 30ms) backwards; }
+
+  /* ---------- 404 ---------- */
+  .lost > * { animation: rise 0.6s var(--ease) backwards; }
+  .lost > :nth-child(2) { animation-delay: 80ms; }
+  .lost > :nth-child(3) { animation-delay: 160ms; }
+  .lost > :nth-child(4) { animation-delay: 240ms; }
+  .lost > :nth-child(5) { animation-delay: 320ms; }
+  .lost pre { animation: rise 0.6s var(--ease) backwards, float 3.6s ease-in-out 0.6s infinite; }
+}

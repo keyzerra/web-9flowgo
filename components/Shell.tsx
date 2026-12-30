@@ -1,4 +1,5 @@
 import "@/app/globals.css";
+import "@/app/motion.css";
 import localFont from "next/font/local";
 import type { Lang } from "@/lib/lang";
 import Header from "./Header";

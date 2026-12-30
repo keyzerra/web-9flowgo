@@ -45,7 +45,7 @@ export default async function DocPage({ lang, params }: DocProps & { lang: Lang 
             <ul>{d.headings.filter((h) => h.depth === 2).map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ul>
           </details>
         )}
-        <article className="prose" dangerouslySetInnerHTML={{ __html: d.html }} />
+        <article key={d.path} className="prose" dangerouslySetInnerHTML={{ __html: d.html }} />
         <nav className="doc__next" aria-label={t.more}>
           {before && <Link href={before.path}><span><Icon name="arrow_back" />{t.before}</span>{before.title}</Link>}
           {after && <Link href={after.path} className="doc__after"><span>{t.after}<Icon name="arrow_forward" /></span>{after.title}</Link>}

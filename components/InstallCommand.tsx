@@ -70,9 +70,9 @@ export default function InstallCommand({ children }: { children?: React.ReactNod
         <span className="install__where">{install[system].where}</span>
       </div>
       <div className="install__line" id="perintah-pasang" role="tabpanel" aria-labelledby={`tab-${system}`}>
-        <code ref={code}>{install[system].command}</code>
+        <code key={system} ref={code}>{install[system].command}</code>
         <button type="button" className="install__copy" onClick={copy}>
-          <Icon name={copied ? "check" : "content_copy"} />
+          <Icon key={String(copied)} name={copied ? "check" : "content_copy"} />
           <span aria-live="polite">{copied ? t.copied : t.copy}</span>
         </button>
       </div>

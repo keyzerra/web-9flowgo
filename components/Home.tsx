@@ -37,7 +37,7 @@ const TEXT = {
 
 export default function Home({ lang }: { lang: Lang }) {
   const t = TEXT[lang];
-  const numbers = ["90+", tools.length, "35"];
+  const numbers: [number, string][] = [[90, "+"], [tools.length, ""], [35, ""]];
   return (
     <>
       <JsonLd data={homeGraph(lang)} />
@@ -63,7 +63,12 @@ export default function Home({ lang }: { lang: Lang }) {
                 </div>
               </InstallCommand>
               <dl className="hero__facts">
-                {t.facts.map((name, i) => <div key={name}><dt>{name}</dt><dd>{numbers[i]}</dd></div>)}
+                {t.facts.map((name, i) => (
+                  <div key={name} style={{ "--i": i } as React.CSSProperties}>
+                    <dt>{name}</dt>
+                    <dd className="count" data-end={numbers[i][1]} style={{ "--n": numbers[i][0] } as React.CSSProperties}>{numbers[i]}</dd>
+                  </div>
+                ))}
               </dl>
             </div>
           </div>
@@ -73,7 +78,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <ToolBoard />
 
         <section className="wrap section" id="how-it-works">
-          <div className="section__head">
+          <div className="section__head" data-reveal="stagger">
             <h2>{t.quota}</h2>
             <p>{t.quotaText}</p>
           </div>

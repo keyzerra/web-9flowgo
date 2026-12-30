@@ -21,7 +21,7 @@ export default function Steps({ lang }: { lang: Lang }) {
   const shows = [
     <code key="0">curl -fsSL …/install.sh | sh</code>,
     <span key="1" className="pipe__logos">
-      {LOGOS.map((l) => <img key={l} src={`/tool/${l}.webp`} alt="" width={32} height={32} loading="lazy" />)}
+      {LOGOS.map((l, i) => <img key={l} style={{ "--i": i } as React.CSSProperties} src={`/tool/${l}.webp`} alt="" width={32} height={32} loading="lazy" />)}
       90+
     </span>,
     <code key="2">http://127.0.0.1:20128/v1</code>,
@@ -30,12 +30,12 @@ export default function Steps({ lang }: { lang: Lang }) {
     <ol className="pipe">
       {TEXT[lang].map(([title, text], i) => (
         <li key={title}>
-          <span className="pipe__joint"><Icon name={ICONS[i]} /></span>
+          <span className="pipe__joint" data-reveal="pop"><Icon name={ICONS[i]} /></span>
           <div className="pipe__text" data-reveal>
             <h3>{title}</h3>
             <p>{text}</p>
           </div>
-          <div className="pipe__show" aria-hidden="true" data-reveal>{shows[i]}</div>
+          <div className="pipe__show" aria-hidden="true" data-reveal="right">{shows[i]}</div>
         </li>
       ))}
     </ol>

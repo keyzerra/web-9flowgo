@@ -109,7 +109,7 @@ export default function DocsSearch() {
           />
           <ul id="hasil-cari" role="listbox" aria-label={t.results}>
             {found.map((e, i) => (
-              <li key={e.path + i} id={`hasil-${i}`} role="option" aria-selected={i === at} onMouseMove={() => setAt(i)} onClick={() => go(e)}>
+              <li key={e.path + i} id={`hasil-${i}`} role="option" style={{ "--i": i } as React.CSSProperties} aria-selected={i === at} onMouseMove={() => setAt(i)} onClick={() => go(e)}>
                 <b>{e.title}</b>
                 {e.title !== e.page && <span> · {e.page}</span>}
                 <p>{around(e.text, query)}</p>

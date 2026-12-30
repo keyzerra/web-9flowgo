@@ -89,6 +89,7 @@ description: Group several AI models under one name. When one hits its limit...
 |---|---|
 | `app/(en)`, `app/id` | The routes of each language |
 | `app/globals.css` | All styles and colors |
+| `app/motion.css` | All animations |
 | `components/` | Page sections and their texts |
 | `content/docs/` | The docs, one folder per language |
 | `lib/site.ts` | Site address, install commands, and the list of tools |
