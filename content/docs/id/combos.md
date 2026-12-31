@@ -24,8 +24,11 @@ Setelah itu, `koding-utama` muncul sebagai pilihan model di semua tool.
 |---|---|---|
 | **Fallback** | Dicoba berurutan, pindah kalau gagal | Pemakaian sehari-hari |
 | **Putaran Bulat** | Bergiliran | Membagi beban ke beberapa akun |
+| **Tercepat** | Percakapan baru dimulai dengan model yang paling cepat menjawab | Kalau menunggu paling mengganggumu |
 | **Smart Router** | Model kecil memilihkan yang paling cocok | Pertanyaan yang beragam |
 | **Fusi** | Beberapa model menjawab, satu juri menggabungkan | Jawaban penting |
+
+**Tercepat** mengukur waktu tiap model, dari kata pertama sampai kecepatan menulisnya. Percakapan tetap di modelnya supaya cache tidak hilang, kecuali model itu gagal atau ada yang lebih dari dua kali lebih cepat. Waktu yang terukur tampil di combo-nya, dan diukur ulang setiap 9FlowGo dinyalakan kembali.
 
 **Fusi** mengirim pertanyaan yang sama ke beberapa model, jadi pemakaian tokennya juga berlipat.
 

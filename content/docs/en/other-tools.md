@@ -15,6 +15,15 @@ Claude Code, Codex, Cursor, Cline, GitHub Copilot, OpenCode, Kilo Code, Roo Code
 
 Almost all of them work the same way: open the tool in **CLI Tools**, choose a key and a model, then click **Apply**. Tools marked **Guide** show steps for you to follow, because their settings can only be changed inside the app.
 
+## MCP servers for OpenCode
+
+On the OpenCode page in **CLI Tools**, click **Add MCP** to add a server without opening OpenCode:
+
+- **Online**: enter the URL of the server.
+- **On this computer**: enter the command that starts it.
+
+Servers you added in OpenCode itself are listed too, and each one can be turned off or removed. Those of a single project are not shown. If your OpenCode settings file has comments, 9FlowGo only reads it, so that your notes stay as they are.
+
 ## Apps that are not on the list
 
 Look for "OpenAI compatible" or "base URL" in the app's settings, then enter:

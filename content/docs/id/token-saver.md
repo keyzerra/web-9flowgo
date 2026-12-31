@@ -17,6 +17,10 @@ Hasil perintah seperti `git`, `grep`, dan `ls` diringkas sebelum dikirim ke mode
 
 Model diminta menjawab lebih singkat. Ada tiga tingkat: **Lite**, **Full**, dan **Ultra**. Makin tinggi, makin ringkas jawabannya. Matikan kalau kamu butuh penjelasan yang panjang.
 
+## Jawaban di depan
+
+Model langsung memulai dengan jawabannya, dalam kalimat biasa, tanpa basa-basi dan tanpa rangkuman di akhir. Lebih enak dibaca daripada **Kompresi keluaran LLM**. Keduanya bergantian: menyalakan yang satu mematikan yang lain.
+
 ## Kompresi konteks
 
 Memakai program tambahan bernama Headroom, yang harus dipasang dulu.

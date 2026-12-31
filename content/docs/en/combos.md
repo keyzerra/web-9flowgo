@@ -1,6 +1,6 @@
 ---
 title: Automatic model fallback with combos
-description: Group several AI models under one name. When one hits its limit or fails, 9FlowGo moves to the next with fallback, round robin, or smart routing.
+description: Group several AI models under one name. When one hits its limit or fails, 9FlowGo moves to the next with fallback, round robin, fastest, or smart routing.
 ---
 
 # Combos
@@ -24,8 +24,11 @@ After that, `main-coding` shows up as a model in all your tools.
 |---|---|---|
 | **Fallback** | Tried in order, moves on when one fails | Everyday use |
 | **Round Robin** | Takes turns | Spreading the load over several accounts |
+| **Fastest** | New conversations start with the model that answers soonest | When waiting bothers you most |
 | **Smart Router** | A small model picks the best match | Mixed questions |
 | **Fusion** | Several models answer and a judge combines them | Answers that matter |
+
+**Fastest** measures how long each model takes, from the first word to the writing speed. A conversation stays on its model, which keeps the cache, unless that model fails or another is more than twice as fast. The combo shows the times it measured. They start over when 9FlowGo restarts.
 
 **Fusion** sends the same question to several models, so it uses several times the tokens.
 

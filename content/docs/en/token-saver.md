@@ -17,6 +17,10 @@ The output of commands such as `git`, `grep`, and `ls` is condensed before it go
 
 The model is asked to answer more briefly. There are three levels: **Lite**, **Full**, and **Ultra**. The higher the level, the shorter the answer. Turn it off when you need a long explanation.
 
+## Answer first
+
+The model starts with the answer itself, in normal sentences, and leaves out small talk and the recap at the end. It is easier to read than **Compress LLM output**. The two take turns: turning one on turns the other off.
+
 ## Compress context
 
 Uses an extra program called Headroom, which has to be installed first.
